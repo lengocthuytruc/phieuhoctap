@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phiếu học tập - Bài 5: Trồng hoa, cây cảnh trong chậu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Times New Roman", Times, serif;
+    }
+    body {
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+      color: #1a202c;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 28px 36px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      border-top: 8px solid #2e7d32;
+    }
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+    h1 {
+      text-align: center;
+      color: #1b5e20;
+      font-size: 24px;
+      margin: 8px 0 4px 0;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      text-align: center;
+      font-style: italic;
+      color: #475569;
+      margin-bottom: 20px;
+    }
+    .student-info {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      background: #f1f8e9;
+      padding: 14px 18px;
+      border-radius: 8px;
+      border: 1px solid #c5e1a5;
+      margin-bottom: 24px;
+    }
+    .student-info label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 4px;
+      color: #2e7d32;
+    }
+    .student-info input {
+      width: 100%;
+      padding: 8px 12px;
+      font-size: 17px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+    }
+    .question-box {
+      margin-bottom: 28px;
+    }
+    .q-title {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .badge {
+      background: #1565c0;
+      color: #fff;
+      border-radius: 50%;
+      min-width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    /* Câu 1 */
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 0 38px;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .step-input {
+      width: 44px;
+      height: 40px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      border: 2px solid #90caf9;
+      border-radius: 6px;
+    }
+    /* Câu 2 - Ô chữ */
+    .typing-tip {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 8px 14px;
+      margin: 0 0 14px 38px;
+      font-size: 15.5px;
+      color: #1e3a8a;
+      border-radius: 4px;
+    }
+    .crossword-wrapper {
+      overflow-x: auto;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cw-table {
+      border-collapse: collapse;
+    }
+    .cw-table td {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .cw-row-num {
+      font-weight: bold;
+      color: #0288d1;
+      padding-right: 10px !important;
+    }
+    .cw-cell {
+      border: 1.5px solid #4fc3f7;
+      background: #ffffff;
+    }
+    /* Làm nổi bật cột từ khóa SỐNG XANH */
+    .cw-cell.key-col {
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+      border: 2.5px solid #d97706;
+      box-shadow: inset 0 0 6px rgba(217, 119, 6, 0.25);
+      position: relative;
+      z-index: 2;
+    }
+    .cw-cell.key-col input {
+      color: #9a3412;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .cw-cell input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 19px;
+      font-weight: bold;
+      text-transform: uppercase;
+      outline: none;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .cw-cell input:focus {
+      background-color: #e0f2fe;
+      cursor: text;
+    }
+    .cw-cell.key-col input:focus {
+      background-color: #fef9c3;
+    }
+    .cw-cell input:disabled {
+      color: #1e293b;
+      opacity: 1;
+      cursor: default;
+    }
+    .cw-caption {
+      font-style: italic;
+      margin-top: 8px;
+      font-weight: bold;
+      color: #334155;
+    }
+    .clues {
+      margin-left: 20px;
+      padding-left: 18px;
+    }
+    .clues li {
+      margin-bottom: 6px;
+    }
+    /* Trạng thái đúng/sai */
+    .correct {
+      background: #dcfce7 !important;
+      border-color: #16a34a !important;
+      color: #15803d !important;
+    }
+    .incorrect {
+      background: #fee2e2 !important;
+      border-color: #dc2626 !important;
+      color: #b91c1c !important;
+    }
+    /* Giữ viền cam nổi bật cho cột từ khóa ngay cả khi đã chấm đúng/sai */
+    .cw-cell.key-col.correct,
+    .cw-cell.key-col.incorrect {
+      border: 2.5px solid #d97706 !important;
+    }
+    /* Nút bấm */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-submit { background: #2e7d32; color: #fff; }
+    .btn-submit:hover { background: #1b5e20; }
+    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-reset { background: #e2e8f0; color: #1e293b; }
+    .btn-reset:hover { background: #cbd5e1; }
+    .btn-print { background: #0284c7; color: #fff; }
+    .btn-print:hover { background: #0369a1; }
+
+    #resultBox {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      display: none;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; border: none; padding: 0; }
+      .actions, #resultBox, .typing-tip { display: none !important; }
+      .cw-cell.key-col {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        background: #fde047 !important;
+        border: 2.5px solid #d97706 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-meta">
+    <span><strong>Môn:</strong> Công nghệ lớp 4</span>
+    <span><strong>Giáo viên:</strong> Lê Ngọc Thủy Trúc</span>
+  </div>
+
+  <h1>Phiếu học tập</h1>
+  <div class="subtitle">Bài 5: Trồng hoa, cây cảnh trong chậu</div>
+
+  <div class="student-info">
+    <div>
+      <label for="studentName">Họ và tên học sinh (*):</label>
+      <input type="text" id="studentName" placeholder="Nhập họ và tên của em...">
+    </div>
+    <div>
+      <label for="studentClass">Lớp (*):</label>
+      <input type="text" id="studentClass" placeholder="Ví dụ: 4/1">
+    </div>
+  </div>
+
+  <!-- CÂU 1 -->
+  <div class="question-box">
+    <div class="q-title">
+      <span class="badge">1</span>
+      <span>Em hãy ghi số thứ tự (1, 2, 3, 4, 5) vào ô trống để sắp xếp các bước trồng cây trong chậu theo đúng trình tự.</span>
+    </div>
+    <ul class="step-list">
+      <li class="step-item">
+        <input type="text" maxlength="1" class="step-input" id="s1" data-ans="3">
+        <span>Cho giá thể vào chậu.</span>
+      </li>
+      <li class="step-item">
+        <input type="text" maxlength="1" class="step-input" id="s2" data-ans="1">
+        <span>Chuẩn bị vật liệu, vật dụng và dụng cụ.</span>
+      </li>
+      <li class="step-item">
+        <input type="text" maxlength="1" class="step-input" id="s3" data-ans="5">
+        <span>Tưới nước.</span>
+      </li>
+      <li class="step-item">
+        <input type="text" maxlength="1" class="step-input" id="s4" data-ans="2">
+        <span>Đậy bớt lỗ thoát nước.</span>
+      </li>
+      <li class="step-item">
+        <input type="text" maxlength="1" class="step-input" id="s5" data-ans="4">
+        <span>Trồng cây.</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- CÂU 2 -->
+  <div class="question-box">
+    <div class="q-title">
+      <span class="badge">2</span>
+      <span>Nhóm của Lan được giao nhiệm vụ trồng các chậu hoa để trang trí lớp học. Em hãy cùng các bạn trong nhóm giải ô chữ bằng cách trả lời các câu hỏi và điền vào hàng ngang tương ứng dưới đây để chuẩn bị thực hiện nhiệm vụ này.</span>
+    </div>
+
+    <div class="typing-tip">
+      <strong>Hướng dẫn làm bài:</strong> Em nhấp chuột vào từng ô trống để gõ chữ cái (gõ tiếng Việt có dấu bình thường), sau đó nhấp chuột chọn ô tiếp theo để nhập. Cột tô màu vàng cam nổi bật là <strong>từ khóa hàng dọc</strong>.
+    </div>
+
+    <div class="crossword-wrapper">
+      <table class="cw-table" id="crosswordGrid"></table>
+      <div class="cw-caption">Trồng hoa, cây cảnh trong chậu</div>
+    </div>
+
+    <ol class="clues">
+      <li>Khi trồng cây trong chậu, người ta thường dùng vật liệu gì để che các lỗ ở đáy chậu?</li>
+      <li>Vật liệu quan trọng nào cần chuẩn bị để trồng cây trong chậu?</li>
+      <li>Việc che các lỗ ở đáy chậu khi trồng cây nhằm hạn chế hiện tượng gì, từ đó giúp giữ ẩm cho giá thể trong chậu?</li>
+      <li>Nếu thiếu vật liệu này thì không thể thực hiện việc trồng cây trong chậu.</li>
+      <li>Dụng cụ nào giúp việc xúc giá thể cho vào chậu trở nên dễ dàng hơn?</li>
+      <li>Dụng cụ nào giúp bảo vệ đôi tay khi làm việc?</li>
+      <li>Công việc cuối cùng sau khi trồng cây vào chậu để cung cấp độ ẩm cho cây là gì?</li>
+      <li>Tên gọi chung của vật liệu cung cấp chất dinh dưỡng, giúp cây đứng vững, phát triển tốt.</li>
+    </ol>
+  </div>
+
+  <div id="resultBox"></div>
+
+  <div class="actions">
+    <button class="btn-submit" id="btnSubmit" onclick="submitWorksheet()">Nộp bài &amp; Chấm điểm</button>
+    <button class="btn-reset" onclick="resetForm()">Làm lại</button>
+    <button class="btn-print" onclick="window.print()">In phiếu học tập</button>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxmh1XpLJWrGsw4-U22bp1V0xB2WmWbBM-1lRuqJ9_FFw0kq5bXsAUeYguz8v8mKpGuFw/exec";
+
+  // Lưới ô chữ chuẩn 100% từng cột (cột index 5 là cột từ khóa SỐNG XANH)
+  const finalCrossword = [
+    { num: 1, start: 5, ans: ["S","Ỏ","I"],                         fixed: { 6:"Ỏ", 7:"I" } },
+    { num: 2, start: 0, ans: ["C","Â","Y","G","I","Ố","N","G"],     fixed: { 0:"C", 2:"Y", 5:"Ố", 7:"G" } },
+    { num: 3, start: 0, ans: ["T","H","O","Á","T","N","Ư","Ớ","C"], fixed: { 0:"T", 1:"H", 6:"Ư", 8:"C" } },
+    { num: 4, start: 1, ans: ["T","R","Ồ","N","G","C","Â","Y"],     fixed: { 1:"T", 2:"R", 7:"Â", 8:"Y" } },
+    { num: 5, start: 2, ans: ["C","Á","I","X","Ẻ","N","G"],         fixed: { 6:"Ẻ", 8:"G" } },
+    { num: 6, start: 0, ans: ["G","Ă","N","G","T","A","Y"],         fixed: { 0:"G", 5:"A", 6:"Y" } },
+    { num: 7, start: 1, ans: ["T","Ư","Ớ","I","N","Ư","Ớ","C"],     fixed: { 7:"Ớ", 8:"C" } },
+    { num: 8, start: 1, ans: ["G","I","Á","T","H","Ể"],             fixed: { 1:"G", 2:"I", 6:"Ể" } }
+  ];
+
+  function renderCrossword() {
+    const table = document.getElementById("crosswordGrid");
+    table.innerHTML = "";
+
+    finalCrossword.forEach((row, rIdx) => {
+      const tr = document.createElement("tr");
+      const numTd = document.createElement("td");
+      numTd.className = "cw-row-num";
+      numTd.textContent = row.num;
+      tr.appendChild(numTd);
+
+      for (let col = 0; col < 9; col++) {
+        const td = document.createElement("td");
+        const letterIdx = col - row.start;
+
+        if (letterIdx >= 0 && letterIdx < row.ans.length) {
+          td.className = "cw-cell" + (col === 5 ? " key-col" : "");
+          const input = document.createElement("input");
+          input.type = "text";
+          input.dataset.row = rIdx;
+          input.dataset.col = col;
+          input.dataset.ans = row.ans[letterIdx];
+
+          if (row.fixed[col]) {
+            input.value = row.fixed[col];
+            input.disabled = true;
+          } else {
+            let isComposing = false;
+
+            input.addEventListener("compositionstart", () => {
+              isComposing = true;
+            });
+
+            input.addEventListener("compositionend", function () {
+              isComposing = false;
+              normalizeSingleChar(this);
+            });
+
+            input.addEventListener("input", function () {
+              if (isComposing) return;
+              normalizeSingleChar(this);
+            });
+          }
+          td.appendChild(input);
+        }
+        tr.appendChild(td);
+      }
+      table.appendChild(tr);
+    });
+  }
+
+  function normalizeSingleChar(inputEl) {
+    const val = inputEl.value.trim();
+    if (val.length > 0) {
+      inputEl.value = val.slice(-1).toUpperCase();
+    }
+  }
+
+  function submitWorksheet() {
+    const name = document.getElementById("studentName").value.trim();
+    const sClass = document.getElementById("studentClass").value.trim();
+
+    if (!name || !sClass) {
+      alert("Em vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài nhé!");
+      return;
+    }
+
+    const storageKey = "Submitted_CN4_Bai5_" + name.toLowerCase() + "_" + sClass.toLowerCase();
+    if (localStorage.getItem(storageKey)) {
+      alert("Em đã hoàn thành và nộp phiếu học tập này rồi!");
+      return;
+    }
+
+    let totalItems = 0;
+    let correctItems = 0;
+
+    // 1. Chấm Câu 1
+    let q1User = [];
+    for (let i = 1; i <= 5; i++) {
+      const inp = document.getElementById("s" + i);
+      const val = inp.value.trim();
+      q1User.push(val || "_");
+      totalItems++;
+      if (val === inp.dataset.ans) {
+        correctItems++;
+        inp.classList.add("correct");
+        inp.classList.remove("incorrect");
+      } else {
+        inp.classList.add("incorrect");
+        inp.classList.remove("correct");
+      }
+    }
+
+    // 2. Chấm Câu 2
+    let q2Words = [];
+    let keywordChars = [];
+    finalCrossword.forEach((row, rIdx) => {
+      let wordBuilt = "";
+      for (let col = 0; col < 9; col++) {
+        const inp = document.querySelector(`input[data-row="${rIdx}"][data-col="${col}"]`);
+        if (inp) {
+          const val = inp.value.trim().toUpperCase();
+          wordBuilt += (val || "_");
+          if (col === 5) keywordChars.push(val || "_");
+
+          if (!inp.disabled) {
+            totalItems++;
+            if (val === inp.dataset.ans) {
+              correctItems++;
+              inp.parentElement.classList.add("correct");
+              inp.parentElement.classList.remove("incorrect");
+            } else {
+              inp.parentElement.classList.add("incorrect");
+              inp.parentElement.classList.remove("correct");
+            }
+          }
+        }
+      }
+      q2Words.push(`${row.num}.${wordBuilt}`);
+    });
+
+    const finalScore = ((correctItems / totalItems) * 10).toFixed(1);
+    const resultBox = document.getElementById("resultBox");
+    resultBox.style.display = "block";
+    resultBox.style.background = "#e8f5e9";
+    resultBox.style.color = "#1b5e20";
+    resultBox.style.border = "2px solid #4caf50";
+    resultBox.innerHTML = `Em đạt <strong>${finalScore} / 10 điểm</strong> (Đúng ${correctItems}/${totalItems} ô). Đang gửi kết quả cho cô Trúc...`;
+
+    const btnSubmit = document.getElementById("btnSubmit");
+    btnSubmit.disabled = true;
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        studentName: name,
+        studentClass: sClass,
+        score: finalScore + " / 10",
+        q1Answer: q1User.join(" - "),
+        q2Answer: q2Words.join(" | "),
+        keyword: keywordChars.join("")
+      })
+    })
+    .then(() => {
+      localStorage.setItem(storageKey, "true");
+      resultBox.innerHTML = `🎉 Chúc mừng <strong>${name} (${sClass})</strong>! Em đạt <strong>${finalScore} / 10 điểm</strong>.<br>Bài làm đã được gửi thành công về hệ thống của cô Lê Ngọc Thủy Trúc.`;
+    })
+    .catch(() => {
+      resultBox.innerHTML = `Em đạt <strong>${finalScore} / 10 điểm</strong>. (Lưu ý: Không thể kết nối máy chủ, em hãy chụp màn hình kết quả này gửi cho cô nhé!)`;
+    });
+  }
+
+  function resetForm() {
+    document.querySelectorAll(".step-input").forEach(inp => {
+      inp.value = "";
+      inp.classList.remove("correct", "incorrect");
+    });
+    renderCrossword();
+    document.getElementById("resultBox").style.display = "none";
+    document.getElementById("btnSubmit").disabled = false;
+  }
+
+  renderCrossword();
+</script>
+</body>
+</html>
